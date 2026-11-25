@@ -39,9 +39,7 @@ export function AuthScreen({ mode, onNavigate }: Props) {
       return;
     }
     if (registering && !acceptedTerms) {
-      setError(
-        t("auth.termsRequired"),
-      );
+      setError(t("auth.termsRequired"));
       return;
     }
     setBusy(true);
@@ -66,9 +64,7 @@ export function AuthScreen({ mode, onNavigate }: Props) {
     setBusy(true);
     try {
       await resetPassword(email.trim());
-      setNotice(
-        t("auth.resetNotice"),
-      );
+      setNotice(t("auth.resetNotice"));
     } catch (cause) {
       setError(getAuthErrorMessage(cause));
     } finally {
@@ -90,19 +86,17 @@ export function AuthScreen({ mode, onNavigate }: Props) {
           >
             <span>◆</span> NinjaScribe
           </a>
-          <h1>{registering ? t("auth.registerTitle") : t("auth.loginTitle")}</h1>
+          <h1>
+            {registering ? t("auth.registerTitle") : t("auth.loginTitle")}
+          </h1>
           <p>
-            {registering
-              ? t("auth.registerSubtitle")
-              : t("auth.loginSubtitle")}
+            {registering ? t("auth.registerSubtitle") : t("auth.loginSubtitle")}
           </p>
         </header>
         {!isFirebaseConfigured && (
           <div className="config-notice" role="status">
             <b>{t("auth.firebaseSetup")}</b>
-            <span>
-              {t("auth.firebaseSetupDetails")}
-            </span>
+            <span>{t("auth.firebaseSetupDetails")}</span>
           </div>
         )}
         {error && (
@@ -164,7 +158,9 @@ export function AuthScreen({ mode, onNavigate }: Props) {
               name="password"
               type="password"
               placeholder={
-                registering ? t("auth.passwordMinimum") : t("auth.passwordPlaceholder")
+                registering
+                  ? t("auth.passwordMinimum")
+                  : t("auth.passwordPlaceholder")
               }
               autoComplete={registering ? "new-password" : "current-password"}
               minLength={registering ? 8 : undefined}
@@ -176,7 +172,9 @@ export function AuthScreen({ mode, onNavigate }: Props) {
           </div>
           {registering && (
             <div className="auth-field">
-              <label htmlFor="passwordConfirm">{t("auth.confirmPassword")}</label>
+              <label htmlFor="passwordConfirm">
+                {t("auth.confirmPassword")}
+              </label>
               <input
                 id="passwordConfirm"
                 name="passwordConfirm"
@@ -197,11 +195,11 @@ export function AuthScreen({ mode, onNavigate }: Props) {
                 onChange={(event) => setAcceptedTerms(event.target.checked)}
               />
               <span>
-                {t("auth.termsLead")} {" "}
+                {t("auth.termsLead")}{" "}
                 <a href="#terms" onClick={(event) => event.preventDefault()}>
                   {t("auth.terms")}
                 </a>{" "}
-                {t("auth.and")} {" "}
+                {t("auth.and")}{" "}
                 <a href="#privacy" onClick={(event) => event.preventDefault()}>
                   {t("auth.privacy")}
                 </a>
@@ -209,7 +207,11 @@ export function AuthScreen({ mode, onNavigate }: Props) {
             </label>
           )}
           <button className="auth-submit" type="submit" disabled={busy}>
-            {busy ? t("auth.wait") : registering ? t("auth.createAccount") : t("auth.signIn")}
+            {busy
+              ? t("auth.wait")
+              : registering
+                ? t("auth.createAccount")
+                : t("auth.signIn")}
           </button>
           <p className="auth-switch">
             {registering ? t("auth.hasAccount") : t("auth.noAccount")}{" "}
